@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- ================================================================= -->
+<!-- Vue Gestion des Utilisateurs (Admin uniquement)                   -->
+<!-- ================================================================= -->
+
+<VBox spacing="16" styleClass="content-body" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.snbiblio.controller.UtilisateurController">
+
+    <!-- Barre d'outils -->
+    <HBox alignment="CENTER_LEFT" styleClass="toolbar">
+        <TextField fx:id="searchField" onKeyReleased="#handleSearch" promptText="🔍 Rechercher un utilisateur..." styleClass="search-field" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#handleAjouter" styleClass="btn-primary" text="+ Ajouter" />
+    </HBox>
+
+    <!-- Tableau des utilisateurs -->
+    <VBox spacing="0" styleClass="card" VBox.vgrow="ALWAYS">
+        <TableView fx:id="utilisateursTable" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNom" prefWidth="130" text="Nom" />
+                <TableColumn fx:id="colPrenom" prefWidth="130" text="Prénom" />
+                <TableColumn fx:id="colLogin" prefWidth="120" text="Login" />
+                <TableColumn fx:id="colEmail" prefWidth="180" text="Email" />
+                <TableColumn fx:id="colProfil" prefWidth="120" text="Profil" />
+                <TableColumn fx:id="colActif" prefWidth="100" text="Statut" />
+                <TableColumn fx:id="colActions" prefWidth="200" text="Actions" />
+            </columns>
+            <placeholder><Label text="Aucun utilisateur trouvé" /></placeholder>
+        </TableView>
+    </VBox>
+</VBox>

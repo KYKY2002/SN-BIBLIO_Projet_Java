@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- ================================================================= -->
+<!-- Vue Gestion des Emprunts                                          -->
+<!-- ================================================================= -->
+
+<VBox spacing="16" styleClass="content-body" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.snbiblio.controller.EmpruntController">
+
+    <!-- Barre d'outils -->
+    <HBox alignment="CENTER_LEFT" styleClass="toolbar">
+        <TextField fx:id="searchField" onKeyReleased="#handleSearch" promptText="🔍 Rechercher par livre ou adhérent..." styleClass="search-field" />
+        <Region prefWidth="12" />
+        <ComboBox fx:id="statusFilter" onAction="#handleFilterStatus" prefWidth="180" promptText="Tous les statuts" styleClass="filter-combo" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#handleNouvelEmprunt" styleClass="btn-primary" text="+ Nouvel emprunt" />
+    </HBox>
+
+    <!-- Tableau des emprunts -->
+    <VBox spacing="0" styleClass="card" VBox.vgrow="ALWAYS">
+        <TableView fx:id="empruntsTable" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colLivre" prefWidth="180" text="Livre" />
+                <TableColumn fx:id="colAdherent" prefWidth="140" text="Adhérent" />
+                <TableColumn fx:id="colDateEmprunt" prefWidth="110" text="Date emprunt" />
+                <TableColumn fx:id="colDateRetourPrevue" prefWidth="110" text="Retour prévu" />
+                <TableColumn fx:id="colDateRetourEffective" prefWidth="110" text="Retour effectif" />
+                <TableColumn fx:id="colStatut" prefWidth="130" text="Statut" />
+                <TableColumn fx:id="colPenalite" prefWidth="90" text="Pénalité" />
+                <TableColumn fx:id="colActions" prefWidth="120" text="Actions" />
+            </columns>
+            <placeholder><Label text="Aucun emprunt trouvé" /></placeholder>
+        </TableView>
+    </VBox>
+</VBox>

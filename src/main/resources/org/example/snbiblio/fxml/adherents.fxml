@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- ================================================================= -->
+<!-- Vue Gestion des Adhérents                                         -->
+<!-- ================================================================= -->
+
+<VBox spacing="16" styleClass="content-body" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.snbiblio.controller.AdherentController">
+
+    <!-- Barre d'outils -->
+    <HBox alignment="CENTER_LEFT" styleClass="toolbar">
+        <TextField fx:id="searchField" onKeyReleased="#handleSearch" promptText="🔍 Rechercher par nom, matricule, email..." styleClass="search-field" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button onAction="#handleAjouter" styleClass="btn-primary" text="+ Inscrire un adhérent" />
+    </HBox>
+
+    <!-- Tableau des adhérents -->
+    <VBox spacing="0" styleClass="card" VBox.vgrow="ALWAYS">
+        <TableView fx:id="adherentsTable" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colMatricule" prefWidth="100" text="Matricule" />
+                <TableColumn fx:id="colNom" prefWidth="120" text="Nom" />
+                <TableColumn fx:id="colPrenom" prefWidth="120" text="Prénom" />
+                <TableColumn fx:id="colEmail" prefWidth="170" text="Email" />
+                <TableColumn fx:id="colTelephone" prefWidth="120" text="Téléphone" />
+                <TableColumn fx:id="colDateInscription" prefWidth="110" text="Inscription" />
+                <TableColumn fx:id="colActif" prefWidth="90" text="Statut" />
+                <TableColumn fx:id="colActions" prefWidth="200" text="Actions" />
+            </columns>
+            <placeholder><Label text="Aucun adhérent trouvé" /></placeholder>
+        </TableView>
+    </VBox>
+</VBox>

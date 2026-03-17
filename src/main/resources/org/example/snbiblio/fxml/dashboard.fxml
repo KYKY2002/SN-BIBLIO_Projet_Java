@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- ================================================================= -->
+<!-- Vue Tableau de bord - Statistiques et résumé                      -->
+<!-- ================================================================= -->
+
+<ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-border-color: transparent;" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.snbiblio.controller.DashboardController">
+
+    <VBox spacing="8" styleClass="content-body">
+
+        <!-- ========== Cartes statistiques ========== -->
+        <HBox spacing="16" styleClass="stats-container">
+
+            <!-- Carte : Total Livres -->
+            <VBox spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="14">
+                    <Label styleClass="stat-card-icon books" text="📚" />
+                    <VBox spacing="2">
+                        <Label fx:id="totalLivresLabel" styleClass="stat-card-value" text="0" />
+                        <Label styleClass="stat-card-label" text="Livres" />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Carte : Total Adhérents -->
+            <VBox spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="14">
+                    <Label styleClass="stat-card-icon members" text="👥" />
+                    <VBox spacing="2">
+                        <Label fx:id="totalAdherentsLabel" styleClass="stat-card-value" text="0" />
+                        <Label styleClass="stat-card-label" text="Adhérents" />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Carte : Emprunts en cours -->
+            <VBox spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="14">
+                    <Label styleClass="stat-card-icon loans" text="📋" />
+                    <VBox spacing="2">
+                        <Label fx:id="empruntsEnCoursLabel" styleClass="stat-card-value" text="0" />
+                        <Label styleClass="stat-card-label" text="Emprunts en cours" />
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Carte : Retards -->
+            <VBox spacing="8" styleClass="stat-card" HBox.hgrow="ALWAYS">
+                <HBox alignment="CENTER_LEFT" spacing="14">
+                    <Label styleClass="stat-card-icon overdue" text="⚠" />
+                    <VBox spacing="2">
+                        <Label fx:id="retardsLabel" styleClass="stat-card-value" text="0" />
+                        <Label styleClass="stat-card-label" text="Retards" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </HBox>
+
+        <!-- ========== Emprunts du mois ========== -->
+        <VBox spacing="4" styleClass="card">
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label maxWidth="Infinity" styleClass="card-title" text="Emprunts du mois" HBox.hgrow="ALWAYS" />
+                <Label fx:id="empruntsMoisLabel" styleClass="stat-card-label" text="0 emprunts" />
+            </HBox>
+            <TableView fx:id="empruntsRecentTable" prefHeight="220" style="-fx-background-color: transparent;">
+                <columns>
+                    <TableColumn fx:id="colRecentLivre" prefWidth="200" text="Livre" />
+                    <TableColumn fx:id="colRecentAdherent" prefWidth="160" text="Adhérent" />
+                    <TableColumn fx:id="colRecentDate" prefWidth="120" text="Date emprunt" />
+                    <TableColumn fx:id="colRecentRetour" prefWidth="120" text="Retour prévu" />
+                    <TableColumn fx:id="colRecentStatut" prefWidth="130" text="Statut" />
+                </columns>
+                <placeholder><Label text="Aucun emprunt ce mois-ci" /></placeholder>
+            </TableView>
+        </VBox>
+
+        <!-- ========== Liste des retards ========== -->
+        <VBox spacing="4" styleClass="card">
+            <Label styleClass="card-title" text="Emprunts en retard" />
+            <TableView fx:id="retardsTable" prefHeight="200" style="-fx-background-color: transparent;">
+                <columns>
+                    <TableColumn fx:id="colRetardLivre" prefWidth="200" text="Livre" />
+                    <TableColumn fx:id="colRetardAdherent" prefWidth="160" text="Adhérent" />
+                    <TableColumn fx:id="colRetardDateEmprunt" prefWidth="110" text="Date emprunt" />
+                    <TableColumn fx:id="colRetardDateRetour" prefWidth="110" text="Retour prévu" />
+                    <TableColumn fx:id="colRetardJours" prefWidth="110" text="Jours de retard" />
+                    <TableColumn fx:id="colRetardPenalite" prefWidth="100" text="Pénalité" />
+                </columns>
+                <placeholder><Label text="Aucun emprunt en retard" /></placeholder>
+            </TableView>
+        </VBox>
+
+    </VBox>
+</ScrollPane>
